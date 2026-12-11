@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f4fa0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="POP PASSPORT">
+<meta name="application-name" content="POP PASSPORT">
+<link rel="icon" type="image/svg+xml" id="favIcon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%231f4fa0'/%3E%3Crect x='36' y='24' width='108' height='132' rx='14' fill='none' stroke='%23ffffff' stroke-opacity='.45' stroke-width='6'/%3E%3Cpath fill='%23ffffff' fill-rule='evenodd' d='M66 46h34a28 28 0 0 1 0 56H86v30H66zM86 64v20h12a10 10 0 0 0 0-20z'/%3E%3Crect x='58' y='140' width='64' height='6' rx='3' fill='%23ffd23f'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" id="touchIcon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%231f4fa0'/%3E%3Crect x='36' y='24' width='108' height='132' rx='14' fill='none' stroke='%23ffffff' stroke-opacity='.45' stroke-width='6'/%3E%3Cpath fill='%23ffffff' fill-rule='evenodd' d='M66 46h34a28 28 0 0 1 0 56H86v30H66zM86 64v20h12a10 10 0 0 0 0-20z'/%3E%3Crect x='58' y='140' width='64' height='6' rx='3' fill='%23ffd23f'/%3E%3C/svg%3E">
+<title>POP PASSPORT｜POP HOPPER 非公式ファンアプリ</title>
+<style>
+:root{
+  --accent:#1f4fa0;
+  --accent-soft:rgba(31,79,160,.12);
+  --accent-mid:rgba(31,79,160,.35);
+  --passport-blue:#1f4fa0;
+  --paper:#fffaf0;
+  --ink:#2a2340;
+  --muted:#7a7290;
+  --line:#e8e0d0;
+  --pop1:#ff6fae;
+  --pop2:#ffd23f;
+  --pop3:#3ec7ff;
+  --pop4:#7ee081;
+  --radius:18px;
+  --tabh:64px;
+  font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo","Noto Sans JP",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+img,canvas,svg{max-width:100%}
+body{
+  background:
+    radial-gradient(circle at 10% 10%,rgba(255,111,174,.18) 0 60px,transparent 61px),
+    radial-gradient(circle at 90% 30%,rgba(255,210,63,.22) 0 80px,transparent 81px),
+    radial-gradient(circle at 20% 80%,rgba(62,199,255,.18) 0 70px,transparent 71px),
+    #f4efe6;
+  color:var(--ink);
+  -webkit-text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent;
+  overflow-x:hidden; /* final guard only: the layout itself fits 320px+ */
+}
+a{color:var(--accent)}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.app{
+  width:100%;max-width:480px;margin:0 auto;min-height:100%;min-width:0;
+  background:var(--paper);
+  box-shadow:0 0 0 1px var(--line),0 10px 40px rgba(0,0,0,.08);
+  padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom) + 16px);
+  position:relative;
+}
+header.top{
+  position:sticky;top:0;z-index:20;
+  background:var(--accent);color:#fff;
+  padding:12px 16px 10px;
+  display:flex;align-items:center;justify-content:space-between;
+  box-shadow:0 2px 0 rgba(0,0,0,.08);
+}
+header.top .logo{min-width:0;font-weight:900;letter-spacing:.12em;font-size:18px;line-height:1}
+header.top .logo small{display:block;font-size:10px;letter-spacing:.2em;opacity:.85;margin-top:3px;font-weight:700}
+header.top .chip{flex:0 1 auto;min-width:0;max-width:52%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:8px;background:rgba(255,255,255,.2);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700}
+.perforation{
+  height:10px;
+  background:radial-gradient(circle at 6px 0,transparent 5px,var(--accent) 5.5px) 0 0/12px 10px repeat-x;
+  transform:scaleY(-1);
+}
+main{padding:16px}
+section.page{display:none;animation:fade .25s ease}
+section.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2.sec{
+  font-size:17px;font-weight:900;margin:4px 0 12px;display:flex;align-items:center;gap:8px;
+}
+h2.sec::before{content:"";width:8px;height:20px;border-radius:4px;background:var(--accent)}
+h2.sec .sub{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.1em;margin-left:auto}
+.card{
+  background:#fff;border-radius:var(--radius);padding:16px;margin-bottom:14px;
+  box-shadow:0 1px 0 var(--line),0 4px 14px rgba(42,35,64,.06);
+  border:1px solid var(--line);
+}
+
+/* passport card */
+.passport{
+  position:relative;overflow:hidden;border-radius:20px;color:#fff;
+  background:
+    repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 8px,transparent 8px 16px),
+    linear-gradient(135deg,var(--accent),#2a2340 140%);
+  padding:18px;margin-bottom:14px;
+  box-shadow:0 8px 24px var(--accent-mid);
+}
+.passport .ptop{display:flex;justify-content:space-between;align-items:flex-start}
+.passport .ptitle{font-size:11px;letter-spacing:.28em;font-weight:800;opacity:.9}
+.passport .pname{font-size:22px;font-weight:900;letter-spacing:.06em;margin-top:2px}
+.passport .emblem{
+  width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.8);
+  display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;text-align:center;line-height:1.1;letter-spacing:.05em
+}
+.passport .pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px;margin-top:14px;background:rgba(255,255,255,.95);color:var(--ink);border-radius:14px;padding:12px}
+.passport .field label{display:block;font-size:9px;letter-spacing:.14em;color:var(--muted);font-weight:800}
+.passport .field{min-width:0}
+.passport .field div{font-size:15px;font-weight:800;margin-top:2px;word-break:break-all;overflow-wrap:anywhere}
+.passport .field.wide{grid-column:1/-1}
+.passport .mrz{font-family:ui-monospace,"Consolas","Menlo",monospace;font-size:11px;letter-spacing:.12em;margin-top:10px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.colorchip{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.edit-btn{position:absolute;right:14px;bottom:14px;background:rgba(255,255,255,.2);color:#fff;font-size:11px;font-weight:800;padding:6px 10px;border-radius:999px}
+
+.count-row{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.countdown{display:flex;align-items:center;gap:12px}
+.countdown .icon{
+  flex:0 0 46px;height:46px;border-radius:14px;background:var(--accent-soft);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11px;text-align:center;line-height:1.1
+}
+.countdown > div:last-child{flex:1;min-width:0}
+.countdown .ttl{overflow-wrap:anywhere}
+.countdown .lbl{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.06em}
+.countdown .ttl{font-size:14px;font-weight:800;margin-top:1px}
+.countdown .val{font-size:20px;font-weight:900;color:var(--accent);margin-top:2px}
+.countdown .val small{font-size:12px;color:var(--ink);font-weight:700;margin-left:2px}
+.release{
+  position:relative;overflow:hidden;
+  background:linear-gradient(120deg,var(--pop1),var(--pop2));
+  color:#2a2340;border:none;
+}
+.release .tag{display:inline-block;background:#fff;border-radius:999px;font-size:10px;font-weight:900;padding:3px 8px;letter-spacing:.1em}
+.release .rt{font-size:22px;font-weight:900;margin-top:6px}
+.release .rd{font-size:12px;font-weight:800;margin-top:4px;line-height:1.6}
+.release .rc{font-size:26px;font-weight:900;margin-top:6px}
+.release .plane{position:absolute;right:-6px;top:6px;font-size:64px;opacity:.25;transform:rotate(-15deg);font-weight:900}
+
+/* stamps */
+.progress{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.progress .bar{flex:1;height:12px;border-radius:999px;background:var(--accent-soft);overflow:hidden}
+.progress .bar i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .4s ease}
+.progress b{font-size:18px;font-weight:900;color:var(--accent);min-width:56px;text-align:right}
+.event{position:relative;overflow:hidden;min-height:150px}
+.event .edate{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding-right:96px}
+.event .edate .d{font-size:26px;font-weight:900;color:var(--accent);letter-spacing:.02em}
+.event .edate .w{font-size:12px;font-weight:800;color:var(--muted)}
+.event .edate .t{font-size:13px;font-weight:800;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 8px}
+.event .etitle{font-size:16px;font-weight:900;margin-top:6px;padding-right:96px}
+.event .evenue{font-size:13px;color:var(--muted);font-weight:700;margin-top:4px;padding-right:96px}
+.event .enote{display:inline-block;font-size:11px;font-weight:800;margin-top:6px;border:1.5px dashed var(--accent);color:var(--accent);border-radius:8px;padding:2px 8px}
+.event .past{font-size:10px;font-weight:800;color:var(--muted);margin-left:auto}
+.stamp-btn{
+  margin-top:12px;width:100%;padding:12px;border-radius:14px;font-weight:900;font-size:15px;
+  background:var(--accent);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.15);
+  transition:transform .08s ease;
+}
+.stamp-btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.stamp-btn:disabled{background:#efe9dd;color:var(--muted);box-shadow:none;cursor:not-allowed;font-size:14px}
+.stamp-btn:disabled:active{transform:none}
+.stamp-btn.on{background:#fff;color:var(--accent);border:2px solid var(--accent);box-shadow:none}
+.visa{
+  position:absolute;right:10px;top:12px;width:104px;height:104px;border-radius:50%;
+  border:4px double var(--stamp,var(--passport-blue));color:var(--stamp,var(--passport-blue));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  transform:rotate(-14deg);opacity:.88;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.6),transparent 70%);
+  mix-blend-mode:multiply;
+}
+.visa::before{content:"";position:absolute;inset:6px;border-radius:50%;border:1.5px solid currentColor}
+.visa .v1{font-size:9px;font-weight:900;letter-spacing:.18em}
+.visa .v2{font-size:15px;font-weight:900;letter-spacing:.04em;margin:2px 0;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;padding:1px 4px}
+.visa .v3{font-size:9px;font-weight:900;letter-spacing:.08em}
+.visa.anim{animation:stampIn .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stampIn{0%{transform:rotate(-30deg) scale(2.2);opacity:0}100%{transform:rotate(-14deg) scale(1);opacity:.88}}
+
+/* cheki */
+.total-box{text-align:center;background:var(--accent);color:#fff;border:none}
+.total-box .tl{font-size:11px;font-weight:800;letter-spacing:.2em;opacity:.9}
+.total-box .tv{font-size:44px;font-weight:900;line-height:1.1}
+.total-box .tv small{font-size:16px;margin-left:4px}
+.cheki-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.cheki-row:last-child{border-bottom:none}
+.cheki-row .who{flex:1;min-width:0}
+.cheki-row .nm{font-weight:900;font-size:15px;display:flex;align-items:center;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cheki-row .nm .colorchip{flex:0 0 auto}
+.cheki-row .barwrap{height:8px;border-radius:999px;background:#f1ece2;margin-top:6px;overflow:hidden}
+.cheki-row .barwrap i{display:block;height:100%;border-radius:999px;transition:width .3s ease;min-width:0}
+.cheki-row .ctl{flex:0 0 auto;display:flex;align-items:center;gap:4px}
+.cheki-row .ctl button{
+  flex:0 0 auto;width:38px;height:38px;border-radius:12px;font-size:22px;font-weight:900;line-height:1;
+  background:#f4efe6;color:var(--ink);
+}
+.cheki-row .ctl button.plus{color:#fff}
+.cheki-row .ctl button:disabled{opacity:.35}
+.cheki-row .num{min-width:42px;text-align:center;font-size:20px;font-weight:900;white-space:nowrap}
+.cheki-row .num small{font-size:10px;font-weight:800;color:var(--muted);margin-left:1px}
+
+/* members */
+.member{display:flex;gap:14px;align-items:flex-start;position:relative;overflow:hidden}
+.member .avatar{
+  flex:0 0 64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:26px;font-weight:900;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--mc)
+}
+.member .info{flex:1;min-width:0}
+.member .mn,.member .mk{overflow-wrap:anywhere}
+.member .mn{font-size:19px;font-weight:900}
+.member .mk{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.06em}
+.member dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;font-size:13px;margin-top:8px}
+.member dt{color:var(--muted);font-weight:800;font-size:11px;padding-top:2px}
+.member dd{font-weight:800}
+.member .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;min-width:0}
+.member .links a,.footer .links a{
+  text-decoration:none;font-size:12px;font-weight:800;border-radius:999px;padding:6px 11px;
+  max-width:100%;min-width:0;overflow-wrap:anywhere;word-break:break-all;
+  border:2px solid var(--mc,var(--accent));color:var(--mc,var(--accent));background:#fff
+}
+.member .oshi-mark{position:absolute;right:12px;top:12px;font-size:10px;font-weight:900;color:#fff;background:var(--mc);border-radius:999px;padding:3px 8px}
+.member::after{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--mc)}
+
+/* share */
+.canvas-wrap{width:100%;max-width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#eee;aspect-ratio:1/1}
+.canvas-wrap canvas,.canvas-wrap img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1/1}
+.btn{
+  display:block;width:100%;text-align:center;text-decoration:none;
+  padding:14px;border-radius:14px;font-weight:900;font-size:15px;margin-top:10px;
+  background:var(--accent);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.15)
+}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.btn.dark{background:#111;color:#fff}
+.btn.ghost{background:#fff;color:var(--accent);border:2px solid var(--accent);box-shadow:none}
+.btn.danger{background:#fff;color:#c0392b;border:2px solid #e6b0aa;box-shadow:none;font-size:13px;padding:10px}
+.hint{font-size:11px;color:var(--muted);font-weight:700;margin-top:8px;line-height:1.6}
+
+/* footer */
+.footer{margin-top:22px;padding:16px;border-top:2px dashed var(--line);text-align:center}
+.footer p{font-size:11px;color:var(--muted);font-weight:700;line-height:1.7}
+.footer .links{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:10px}
+.footer .concept{font-size:12px;font-weight:900;color:var(--accent);margin-bottom:6px}
+
+/* tabbar */
+nav.tabs{
+  position:fixed;bottom:0;left:0;right:0;margin:0 auto;z-index:30;
+  width:100%;max-width:480px;height:calc(var(--tabh) + env(safe-area-inset-bottom));
+  padding-bottom:env(safe-area-inset-bottom);
+  background:#fff;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(5,1fr);
+  box-shadow:0 -4px 16px rgba(0,0,0,.06)
+}
+nav.tabs button{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:800;color:var(--muted)}
+nav.tabs button .ic{width:30px;height:24px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900}
+nav.tabs button.active{color:var(--accent)}
+nav.tabs button.active .ic{background:var(--accent-soft)}
+nav.tabs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* issue overlay */
+.overlay{
+  position:fixed;inset:0;z-index:50;background:rgba(42,35,64,.55);
+  display:none;align-items:flex-end;justify-content:center;
+}
+.overlay.show{display:flex}
+.sheet{
+  width:100%;max-width:480px;max-height:92vh;overflow:auto;background:var(--paper);
+  border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));
+  animation:up .3s ease
+}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet h3{font-size:20px;font-weight:900;text-align:center}
+.sheet .lead{font-size:12px;color:var(--muted);font-weight:700;text-align:center;margin-top:4px;line-height:1.6}
+.form-row{margin-top:16px}
+.form-row label{display:block;font-size:12px;font-weight:900;margin-bottom:6px}
+.form-row input,.form-row select,.form-row textarea{
+  width:100%;font:inherit;font-size:16px;font-weight:700;padding:12px 14px;border-radius:12px;
+  border:2px solid var(--line);background:#fff;color:var(--ink);outline:none
+}
+.form-row textarea{font-size:14px;font-family:ui-monospace,Consolas,Menlo,monospace;word-break:break-all;resize:vertical;min-height:84px}
+.form-row input:focus,.form-row select:focus,.form-row textarea:focus{border-color:var(--accent)}
+.oshi-preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.oshi-preview button{
+  border-radius:999px;padding:7px 12px;font-size:12px;font-weight:900;border:2px solid var(--c);color:var(--c);background:#fff
+}
+.oshi-preview button.sel{background:var(--c);color:#fff}
+.err{color:#c0392b;font-size:12px;font-weight:800;margin-top:6px;min-height:1em}
+.sheet-actions{display:flex;gap:10px;margin-top:6px}
+.sheet-actions .btn{flex:1}
+
+.toast{
+  position:fixed;left:16px;right:16px;margin:0 auto;width:-webkit-fit-content;width:fit-content;max-width:448px;
+  bottom:calc(var(--tabh) + 20px + env(safe-area-inset-bottom));transform:translateY(20px);
+  background:#2a2340;color:#fff;font-size:13px;font-weight:800;border-radius:18px;padding:10px 18px;
+  text-align:center;overflow-wrap:anywhere;
+  opacity:0;visibility:hidden;pointer-events:none;transition:all .25s ease;z-index:60
+}
+.toast.show{opacity:1;visibility:visible;transform:translateY(0)}
+.transfer{margin-top:18px;border-top:2px dashed var(--line);padding-top:6px}
+.transfer summary{cursor:pointer;font-size:13px;font-weight:900;padding:10px 0;color:var(--accent)}
+.transfer .hint{margin-top:0}
+.transfer .ok{color:#1e8a4c;font-size:12px;font-weight:800;margin-top:6px;min-height:1em}
+.a2hs{position:relative;background:#fff;border:2px dashed var(--accent-mid);padding:14px 14px 12px}
+.a2hs b{display:block;font-size:13px;font-weight:900;color:var(--accent);padding-right:28px}
+.a2hs ul{list-style:none;margin-top:6px}
+.a2hs li{font-size:12px;font-weight:700;line-height:1.7;overflow-wrap:anywhere}
+.a2hs .note{font-size:11px;color:var(--muted);font-weight:700;margin-top:6px;line-height:1.6}
+.a2hs .a2hs-x{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:16px;font-weight:900;line-height:1}
+.a2hs .a2hs-hide{margin-top:8px;font-size:12px;font-weight:900;color:var(--muted);text-decoration:underline;padding:4px 0}
+.empty{font-size:13px;color:var(--muted);font-weight:700}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <div class="logo">POP PASSPORT<small>POP HOPPER FAN PASSPORT</small></div>
+    <div class="chip" id="headerOshi">—</div>
+  </header>
+  <div class="perforation"></div>
+
+  <main>
+    <!-- HOME -->
+    <section class="page active" id="page-home" data-page="home">
+      <div class="passport" id="passportCard"></div>
+      <div class="card release" id="releaseCard"></div>
+      <div class="count-row">
+        <div class="card countdown" id="nextEventCard"></div>
+        <div class="card countdown" id="birthdayCard"></div>
+      </div>
+      <div class="card a2hs" id="a2hsHint" style="display:none">
+        <button type="button" class="a2hs-x" id="a2hsClose" aria-label="ヒントを閉じる">×</button>
+        <b>ホーム画面に追加すると、アプリのように開けます</b>
+        <ul>
+          <li>📱 iPhone（Safari）：画面下の「共有」ボタン →「ホーム画面に追加」</li>
+          <li>🤖 Android（Chrome）：右上の「︙」メニュー →「ホーム画面に追加」</li>
+        </ul>
+        <p class="note">※ ホーム画面から開くと、ブラウザとは別の保存場所になる場合があります。記録はパスポートの「編集」→「引き継ぎコード」で移せます。</p>
+        <button type="button" class="a2hs-hide" id="a2hsHide">今後このヒントを表示しない</button>
+      </div>
+    </section>
+
+    <!-- STAMPS -->
+    <section class="page" id="page-stamps" data-page="stamps">
+      <h2 class="sec">スタンプ帳<span class="sub">VISA STAMPS</span></h2>
+      <div class="progress"><div class="bar"><i id="stampBar"></i></div><b id="stampProgress">0 / 4</b></div>
+      <div id="eventList"></div>
+    </section>
+
+    <!-- CHEKI -->
+    <section class="page" id="page-cheki" data-page="cheki">
+      <h2 class="sec">チェキ帳<span class="sub">CHEKI LOG</span></h2>
+      <div class="card total-box">
+        <div class="tl">TOTAL CHEKI</div>
+        <div class="tv"><span id="chekiTotal">0</span><small>枚</small></div>
+      </div>
+      <div class="card" id="chekiList"></div>
+    </section>
+
+    <!-- MEMBERS -->
+    <section class="page" id="page-members" data-page="members">
+      <h2 class="sec">メンバー<span class="sub">MEMBERS</span></h2>
+      <div id="memberList"></div>
+    </section>
+
+    <!-- SHARE -->
+    <section class="page" id="page-share" data-page="share">
+      <h2 class="sec">シェア<span class="sub">SHARE CARD</span></h2>
+      <div class="card">
+        <div class="canvas-wrap"><canvas id="shareCanvas" width="1080" height="1080"></canvas></div>
+        <button class="btn" id="downloadBtn" type="button">PNGで保存する</button>
+        <a class="btn dark" id="xShareLink" href="https://x.com/intent/post" target="_blank" rel="noopener noreferrer">Xでポストする</a>
+        <p class="hint">※ スマホで保存できない場合は、下の「画像を表示」から画像を長押しして保存してください。<br>※ Xのポストには画像は自動で添付されません。保存した画像を添付してください。</p>
+        <button class="btn ghost" id="previewBtn" type="button">画像を表示</button>
+        <div id="previewWrap" style="display:none;margin-top:12px" class="canvas-wrap"><img id="previewImg" alt="シェア用パスポート画像"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="concept">「"POP"に"HOP"に"PER"FORMANCE!!」</div>
+      <p>非公式ファン向け試作アプリです。データはこの端末の中だけに保存されます。</p>
+      <div class="links">
+        <a href="https://x.com/POPHOPPER_info" target="_blank" rel="noopener noreferrer">公式X @POPHOPPER_info</a>
+        <a href="https://www.instagram.com/pophopper_info" target="_blank" rel="noopener noreferrer">公式Instagram @pophopper_info</a>
+        <a href="https://www.vancia-ent.com/artist/pophopper/" target="_blank" rel="noopener noreferrer">公式サイト</a>
+      </div>
+    </footer>
+  </main>
+
+  <nav class="tabs" id="tabs">
+    <button type="button" data-tab="home" class="active"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17h8"/></svg></span>ホーム</button>
+    <button type="button" data-tab="stamps"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg></span>スタンプ</button>
+    <button type="button" data-tab="cheki"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.5"/><rect x="7.5" y="5.5" width="9" height="9"/></svg></span>チェキ</button>
+    <button type="button" data-tab="members"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M15 14.5c3 0 6 1.8 6 5.5"/></svg></span>メンバー</button>
+    <button type="button" data-tab="share"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></span>シェア</button>
+  </nav>
+</div>
+
+<!-- Issue / edit passport -->
+<div class="overlay" id="issueOverlay" role="dialog" aria-modal="true" aria-labelledby="issueTitle">
+  <form class="sheet" id="issueForm" novalidate>
+    <h3 id="issueTitle">パスポート発行</h3>
+    <p class="lead" id="issueLead">POP HOPPERの世界へ旅立つための<br>あなただけのファンパスポートを発行します。</p>
+    <div class="form-row">
+      <label for="nickInput">ニックネーム</label>
+      <input id="nickInput" type="text" maxlength="20" autocomplete="nickname" placeholder="例：ほっぷ">
+    </div>
+    <div class="form-row">
+      <label for="oshiSelect">推し</label>
+      <select id="oshiSelect"></select>
+      <div class="oshi-preview" id="oshiPreview"></div>
+    </div>
+    <div class="err" id="issueErr"></div>
+    <div class="sheet-actions">
+      <button type="button" class="btn ghost" id="issueCancel" style="display:none">キャンセル</button>
+      <button type="submit" class="btn" id="issueSubmit">発行する</button>
+    </div>
+    <details class="transfer" id="transferBox">
+      <summary>データ引き継ぎ（引き継ぎコード）</summary>
+      <p class="hint">機種変更やブラウザを変えるときに、ニックネーム・推し・パスポート番号・スタンプ・チェキの記録をコードで移せます。コードは他の人に見せないでください。</p>
+      <div id="exportArea">
+        <button type="button" class="btn ghost" id="exportBtn">引き継ぎコードを発行</button>
+        <div class="form-row" id="exportWrap" style="display:none;margin-top:10px">
+          <label for="exportCode">あなたの引き継ぎコード（すべてコピーして保管してください）</label>
+          <textarea id="exportCode" readonly rows="4"></textarea>
+          <button type="button" class="btn" id="copyCodeBtn">コードをコピー</button>
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="importCode">コードで復元</label>
+        <textarea id="importCode" rows="3" placeholder="POPPASS1:… で始まるコードを貼り付け" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+        <div class="err" id="importErr"></div>
+        <button type="button" class="btn ghost" id="importBtn">コードで復元</button>
+      </div>
+    </details>
+    <button type="button" class="btn danger" id="resetBtn" style="display:none">すべてのデータを消去する</button>
+  </form>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+
+var STORAGE_KEY = 'poppassport_v1';
+var PASSPORT_BLUE = '#1f4fa0';
+
+var GROUP = {
+  name: 'POP HOPPER',
+  kana: 'ポップホッパー',
+  concept: '「"POP"に"HOP"に"PER"FORMANCE!!」',
+  x: 'https://x.com/POPHOPPER_info',
+  ig: 'https://www.instagram.com/pophopper_info',
+  site: 'https://www.vancia-ent.com/artist/pophopper/'
+};
+
+var MEMBERS = [
+  { id:'aito',  name:'奥山愛翔', kana:'おくやま あいと', initial:'愛', color:'#f06ba8', colorName:'ピンク',   bdM:12, bdD:27, height:'168cm',   x:'PH__AITO', ig:'aito_okuyama' },
+  { id:'raiya', name:'藤堂頼矢', kana:'とうどう らいや', initial:'頼', color:'#8b6cc9', colorName:'パープル', bdM:2,  bdD:5,  height:'169.7cm', x:'PH_RAIYA', ig:null },
+  { id:'toa',   name:'陽向斗空', kana:'ひなた とあ',     initial:'斗', color:'#e6b800', colorName:'イエロー', bdM:6,  bdD:20, height:'174cm',   x:'PH__TOA',  ig:'ph__toa' },
+  { id:'yugou', name:'火野友剛', kana:'ひの ゆうごう',   initial:'友', color:'#d94f4f', colorName:'レッド',   bdM:10, bdD:8,  height:'162cm',   x:'PH_YUGOU', ig:'ph_yugou' },
+  { id:'lui',   name:'水嶋瑠威', kana:'みずしま るい',   initial:'瑠', color:'#4f7fd9', colorName:'ブルー',   bdM:12, bdD:29, height:'170cm',   x:'PH__LUI',  ig:'ph__lui' }
+];
+var BOX = { id:'box', name:'箱推し', color: PASSPORT_BLUE };
+
+var EVENTS = [
+  { id:'2026-12-13', dateStr:'2026-12-13', time:'12:00', title:'フリーライブ＆特典会', venue:'川崎ラ チッタデッラ', note:'H!☆7と合同' },
+  { id:'2026-12-23', dateStr:'2026-12-23', time:'19:00', title:'POP QUEST -EP11-',     venue:'DESEO mini（渋谷）', note:'' },
+  { id:'2026-12-27', dateStr:'2026-12-27', time:'18:00', title:'奥山愛翔 Birthday Live', venue:'大塚Deepa',         note:'' },
+  { id:'2026-12-29', dateStr:'2026-12-29', time:'18:00', title:'BLUE Elegance',         venue:'表参道GROUND',       note:'' }
+];
+/* All dates are Japan time (JST = UTC+9), independent of the device timezone.
+   "dayNum" = number of JST calendar days since 1970-01-01; countdowns are dayNum differences. */
+var JST_OFFSET = 9 * 3600000;
+function ymdDayNum(y, m, d){ return Math.floor(Date.UTC(y, m - 1, d) / 86400000); }
+function jstDayNum(date){ return Math.floor((date.getTime() + JST_OFFSET) / 86400000); }
+function jstToday(){ return jstDayNum(new Date()); }
+function dayNumParts(n){ var x = new Date(n * 86400000); return { y:x.getUTCFullYear(), m:x.getUTCMonth() + 1, d:x.getUTCDate(), w:x.getUTCDay() }; }
+EVENTS.forEach(function(ev){
+  var p = ev.dateStr.split('-'), t = ev.time.split(':');
+  ev.y = +p[0]; ev.m = +p[1]; ev.d = +p[2];
+  ev.dayNum = ymdDayNum(ev.y, ev.m, ev.d);
+  ev.w = dayNumParts(ev.dayNum).w;
+  ev.date = new Date(Date.UTC(ev.y, ev.m - 1, ev.d, +t[0], +t[1], 0) - JST_OFFSET);
+});
+
+var RELEASE = {
+  dateStr:'2026-12-15',
+  dayNum: ymdDayNum(2026, 12, 15),
+  w: dayNumParts(ymdDayNum(2026, 12, 15)).w,
+  title:'恋のパスポート',
+  label:'rock field',
+  price:'¥1,200',
+  coupling:'顔面レベチ！'
+};
+
+var WEEK = ['日','月','火','水','木','金','土'];
+
+/* ---------- state ---------- */
+function defaultState(){
+  var cheki = {};
+  MEMBERS.forEach(function(m){ cheki[m.id] = 0; });
+  return { nickname:'', oshi:'', passportNo:'', issuedAt:'', stamps:{}, cheki:cheki };
+}
+/* copy only known, valid fields from an untrusted object into a fresh state */
+function sanitizeState(d){
+  var s = defaultState();
+  if(d && typeof d === 'object'){
+    if(typeof d.nickname === 'string') s.nickname = d.nickname;
+    if(typeof d.oshi === 'string' && (d.oshi === 'box' || findMember(d.oshi))) s.oshi = d.oshi;
+    if(typeof d.passportNo === 'string') s.passportNo = d.passportNo;
+    if(typeof d.issuedAt === 'string') s.issuedAt = d.issuedAt;
+    if(d.stamps && typeof d.stamps === 'object'){
+      EVENTS.forEach(function(ev){ if(d.stamps[ev.id] === true) s.stamps[ev.id] = true; });
+    }
+    if(d.cheki && typeof d.cheki === 'object'){
+      MEMBERS.forEach(function(m){
+        var n = parseInt(d.cheki[m.id], 10);
+        s.cheki[m.id] = (isFinite(n) && n > 0) ? n : 0;
+      });
+    }
+  }
+  return s;
+}
+function loadState(){
+  try{
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if(raw) return sanitizeState(JSON.parse(raw));
+  }catch(e){ /* corrupted data: start fresh */ }
+  return defaultState();
+}
+function saveState(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch(e){ toast('保存できませんでした（ストレージ設定を確認してください）'); }
+}
+
+var state = loadState();
+
+/* ---------- helpers ---------- */
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function findMember(id){
+  for(var i=0;i<MEMBERS.length;i++){ if(MEMBERS[i].id === id) return MEMBERS[i]; }
+  return null;
+}
+function oshiInfo(){
+  if(state.oshi === 'box') return BOX;
+  return findMember(state.oshi) || BOX;
+}
+function accentColor(){ return oshiInfo().color; }
+function hexToRgba(hex, a){
+  var h = hex.replace('#','');
+  var r = parseInt(h.substr(0,2),16), g = parseInt(h.substr(2,2),16), b = parseInt(h.substr(4,2),16);
+  return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+}
+function stampCount(){
+  var n = 0;
+  EVENTS.forEach(function(ev){ if(state.stamps[ev.id]) n++; });
+  return n;
+}
+function chekiTotal(){
+  var t = 0;
+  MEMBERS.forEach(function(m){ t += state.cheki[m.id] || 0; });
+  return t;
+}
+function genPassportNo(){
+  var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  var out = '';
+  var buf = new Uint32Array(6);
+  if(window.crypto && window.crypto.getRandomValues){ window.crypto.getRandomValues(buf); }
+  else { for(var i=0;i<6;i++) buf[i] = Math.floor(Math.random()*4294967295); }
+  for(var j=0;j<6;j++) out += chars.charAt(buf[j] % chars.length);
+  return 'PH-2026-' + out;
+}
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function evMD(ev){ return ev.m + '.' + pad2(ev.d); }
+function isUnlocked(ev, today){ return (today == null ? jstToday() : today) >= ev.dayNum; }
+/* calendar-day countdown (JST): 0 → 今日, n → あとn日 */
+function fmtDays(n){ return n === 0 ? '今日' : 'あと' + n + '<small>日</small>'; }
+var toastTimer = null;
+function toast(msg){
+  var t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1800);
+}
+
+/* ---------- theme ---------- */
+function applyTheme(){
+  var c = accentColor();
+  var root = document.documentElement.style;
+  root.setProperty('--accent', c);
+  root.setProperty('--accent-soft', hexToRgba(c, .13));
+  root.setProperty('--accent-mid', hexToRgba(c, .38));
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute('content', c);
+  var o = oshiInfo();
+  $('headerOshi').textContent = state.oshi ? ('推し：' + o.name) : '未発行';
+}
+
+/* ---------- HOME ---------- */
+function renderHome(){
+  var o = oshiInfo();
+  var nick = state.nickname || '—';
+  var no = state.passportNo || 'PH-2026-______';
+  var mrzName = (state.passportNo || 'PH2026').replace(/-/g,'');
+  $('passportCard').innerHTML =
+    '<div class="ptop"><div><div class="ptitle">PASSPORT ・ 旅券</div><div class="pname">POP HOPPER</div></div>' +
+    '<div class="emblem">POP<br>HOP<br>PER</div></div>' +
+    '<div class="pgrid">' +
+      '<div class="field wide"><label>NICKNAME / ニックネーム</label><div>' + esc(nick) + '</div></div>' +
+      '<div class="field"><label>OSHI / 推し</label><div><span class="colorchip" style="background:' + o.color + '"></span>' + esc(state.oshi ? o.name : '—') + '</div></div>' +
+      '<div class="field"><label>PASSPORT NO.</label><div style="font-family:ui-monospace,Consolas,Menlo,monospace;font-size:13px">' + esc(no) + '</div></div>' +
+      '<div class="field"><label>STAMPS / スタンプ</label><div>' + stampCount() + ' / ' + EVENTS.length + '</div></div>' +
+      '<div class="field"><label>CHEKI / チェキ</label><div>' + chekiTotal() + ' 枚</div></div>' +
+    '</div>' +
+    '<div class="mrz">P&lt;POPHOPPER&lt;&lt;' + esc(mrzName) + '&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>' +
+    '<button type="button" class="edit-btn" id="editPassportBtn">編集</button>';
+  $('editPassportBtn').addEventListener('click', function(){ openIssue(true); });
+  renderCountdowns();
+}
+
+function nextEvent(today){
+  for(var i=0;i<EVENTS.length;i++){ if(EVENTS[i].dayNum >= today) return EVENTS[i]; }
+  return null;
+}
+function nextBirthday(today){
+  var y = dayNumParts(today).y, best = null;
+  MEMBERS.forEach(function(m){
+    var dn = ymdDayNum(y, m.bdM, m.bdD);
+    if(dn < today) dn = ymdDayNum(y + 1, m.bdM, m.bdD);
+    var diff = dn - today;
+    if(!best || diff < best.diff) best = { member:m, diff:diff };
+  });
+  return best;
+}
+
+function renderCountdowns(){
+  var today = jstToday();
+
+  // release
+  var rel = RELEASE, rd = rel.dayNum - today, relHtml;
+  if(rd > 0) relHtml = 'あと ' + rd + ' 日';
+  else if(rd === 0) relHtml = '本日発売！';
+  else relHtml = '好評発売中！';
+  $('releaseCard').innerHTML =
+    '<div class="plane">✈</div>' +
+    '<span class="tag">1st SINGLE ・ 12.15 RELEASE</span>' +
+    '<div class="rt">『' + rel.title + '』</div>' +
+    '<div class="rd">' + rel.dateStr.replace(/-/g,'.') + '（' + WEEK[rel.w] + '）発売 ／ ' + rel.label + ' ／ ' + rel.price + '<br>カップリング「' + rel.coupling + '」</div>' +
+    '<div class="rc">' + relHtml + '</div>';
+
+  // next event
+  var ev = nextEvent(today), evEl = $('nextEventCard');
+  if(ev){
+    var dd = ev.dayNum - today;
+    var val = dd === 0 ? '今日<small>' + ev.time + '〜</small>' : fmtDays(dd);
+    evEl.innerHTML =
+      '<div class="icon">NEXT<br>LIVE</div>' +
+      '<div><div class="lbl">次のイベント ・ ' + evMD(ev) + '（' + WEEK[ev.w] + '）' + ev.time + '</div>' +
+      '<div class="ttl">' + esc(ev.title) + ' ＠' + esc(ev.venue) + '</div>' +
+      '<div class="val">' + val + '</div></div>';
+  }else{
+    evEl.innerHTML =
+      '<div class="icon">NEXT<br>LIVE</div>' +
+      '<div><div class="lbl">次のイベント</div><div class="ttl">登録済みの12月のイベントはすべて終了しました</div>' +
+      '<div class="val">' + stampCount() + '<small>/ ' + EVENTS.length + ' 参戦</small></div></div>';
+  }
+
+  // birthday
+  var bd = nextBirthday(today), m = bd.member;
+  $('birthdayCard').innerHTML =
+    '<div class="icon" style="background:' + hexToRgba(m.color,.16) + ';color:' + m.color + '">BIRTH<br>DAY</div>' +
+    '<div><div class="lbl">次のメンバー誕生日 ・ ' + m.bdM + '月' + m.bdD + '日</div>' +
+    '<div class="ttl"><span class="colorchip" style="background:' + m.color + '"></span>' + m.name + '</div>' +
+    '<div class="val" style="color:' + m.color + '">' + (bd.diff === 0 ? 'HAPPY BIRTHDAY！' : 'あと' + bd.diff + '<small>日</small>') + '</div></div>';
+}
+
+/* ---------- STAMPS ---------- */
+function stampColor(){ return state.oshi && state.oshi !== 'box' ? accentColor() : PASSPORT_BLUE; }
+
+function renderStamps(animId){
+  var n = stampCount();
+  $('stampProgress').textContent = n + ' / ' + EVENTS.length;
+  $('stampBar').style.width = (n / EVENTS.length * 100) + '%';
+  var sc = stampColor(), today = jstToday();
+  var html = '';
+  EVENTS.forEach(function(ev){
+    var on = !!state.stamps[ev.id];
+    var locked = !on && !isUnlocked(ev, today);
+    var btnText = on ? '参戦済み ✓（タップで取り消し）'
+                : locked ? ev.m + '月' + ev.d + '日 0:00から押せます'
+                : '参戦した！';
+    html +=
+      '<div class="card event">' +
+        '<div class="edate"><span class="d">' + evMD(ev) + '</span><span class="w">' + ev.y + '（' + WEEK[ev.w] + '）</span><span class="t">' + ev.time + '</span></div>' +
+        '<div class="etitle">' + esc(ev.title) + '</div>' +
+        '<div class="evenue">📍 ' + esc(ev.venue) + '</div>' +
+        (ev.note ? '<span class="enote">' + esc(ev.note) + '</span>' : '') +
+        (on ? '<div class="visa' + (animId === ev.id ? ' anim' : '') + '" style="--stamp:' + sc + '">' +
+                '<span class="v1">ENTRY</span><span class="v2">' + ev.dateStr.replace(/-/g,'.') + '</span><span class="v3">POP HOPPER</span></div>' : '') +
+        '<button type="button" class="stamp-btn' + (on ? ' on' : '') + (locked ? ' locked' : '') + '" data-event="' + ev.id + '" aria-pressed="' + on + '"' + (locked ? ' disabled' : '') + '>' +
+          btnText +
+        '</button>' +
+      '</div>';
+  });
+  $('eventList').innerHTML = html;
+}
+
+$('eventList').addEventListener('click', function(e){
+  var btn = e.target.closest('button[data-event]');
+  if(!btn) return;
+  var id = btn.getAttribute('data-event');
+  var ev = null;
+  EVENTS.forEach(function(x){ if(x.id === id) ev = x; });
+  if(!ev) return;
+  if(state.stamps[id]){
+    delete state.stamps[id];
+    saveState();
+    renderStamps();
+    toast('スタンプを取り消しました');
+  }else{
+    if(!isUnlocked(ev)){ renderStamps(); toast(ev.m + '月' + ev.d + '日 0:00から押せます'); return; }
+    state.stamps[id] = true;
+    saveState();
+    renderStamps(id);
+    if(navigator.vibrate) navigator.vibrate(30);
+    toast(stampCount() === EVENTS.length ? '全スタンプコンプリート！' : 'スタンプを押しました！');
+  }
+});
+
+/* ---------- CHEKI ---------- */
+function renderCheki(){
+  var total = chekiTotal(), max = 0;
+  MEMBERS.forEach(function(m){ if(state.cheki[m.id] > max) max = state.cheki[m.id]; });
+  $('chekiTotal').textContent = total;
+  var html = '';
+  MEMBERS.forEach(function(m){
+    var n = state.cheki[m.id] || 0;
+    var w = max > 0 ? (n / max * 100) : 0;
+    html +=
+      '<div class="cheki-row">' +
+        '<div class="who"><div class="nm"><span class="colorchip" style="background:' + m.color + '"></span>' + m.name + '</div>' +
+        '<div class="barwrap"><i style="width:' + w + '%;background:' + m.color + '"></i></div></div>' +
+        '<div class="ctl">' +
+          '<button type="button" data-member="' + m.id + '" data-delta="-1" aria-label="' + m.name + 'のチェキを1枚減らす"' + (n <= 0 ? ' disabled' : '') + '>−</button>' +
+          '<div class="num">' + n + '<small>枚</small></div>' +
+          '<button type="button" class="plus" style="background:' + m.color + '" data-member="' + m.id + '" data-delta="1" aria-label="' + m.name + 'のチェキを1枚増やす">＋</button>' +
+        '</div>' +
+      '</div>';
+  });
+  $('chekiList').innerHTML = html;
+}
+
+$('chekiList').addEventListener('click', function(e){
+  var btn = e.target.closest('button[data-member]');
+  if(!btn || btn.disabled) return;
+  var id = btn.getAttribute('data-member');
+  var delta = parseInt(btn.getAttribute('data-delta'), 10);
+  var v = (state.cheki[id] || 0) + delta;
+  state.cheki[id] = v < 0 ? 0 : v;
+  saveState();
+  renderCheki();
+});
+
+/* ---------- MEMBERS ---------- */
+function renderMembers(){
+  var html = '';
+  MEMBERS.forEach(function(m){
+    var isOshi = state.oshi === m.id;
+    html +=
+      '<div class="card member" style="--mc:' + m.color + '">' +
+        (isOshi ? '<span class="oshi-mark">MY推し</span>' : '') +
+        '<div class="avatar" style="background:' + m.color + '">' + m.initial + '</div>' +
+        '<div class="info">' +
+          '<div class="mn">' + m.name + '</div>' +
+          '<div class="mk">' + m.kana + '</div>' +
+          '<dl>' +
+            '<dt>メンバーカラー</dt><dd><span class="colorchip" style="background:' + m.color + '"></span>' + m.colorName + '</dd>' +
+            '<dt>誕生日</dt><dd>' + m.bdM + '月' + m.bdD + '日</dd>' +
+            '<dt>身長</dt><dd>' + m.height + '</dd>' +
+          '</dl>' +
+          '<div class="links">' +
+            '<a href="https://x.com/' + m.x + '" target="_blank" rel="noopener noreferrer">X @' + m.x + '</a>' +
+            (m.ig ? '<a href="https://www.instagram.com/' + m.ig + '" target="_blank" rel="noopener noreferrer">Instagram @' + m.ig + '</a>' : '') +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  });
+  $('memberList').innerHTML = html;
+}
+
+/* ---------- SHARE ---------- */
+var FONT = '"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Noto Sans JP",sans-serif';
+
+function roundRect(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+function fitText(ctx, text, maxW, size, weight){
+  var s = size;
+  ctx.font = weight + ' ' + s + 'px ' + FONT;
+  while(ctx.measureText(text).width > maxW && s > 20){
+    s -= 2;
+    ctx.font = weight + ' ' + s + 'px ' + FONT;
+  }
+  return s;
+}
+
+function drawShareCard(){
+  var cv = $('shareCanvas'), ctx = cv.getContext('2d');
+  var W = 1080, H = 1080;
+  var acc = accentColor(), o = oshiInfo();
+  ctx.clearRect(0, 0, W, H);
+
+  // background
+  var g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, acc);
+  g.addColorStop(1, '#2a2340');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+  // pop dots
+  var dots = [['#ff6fae',120,140,90],['#ffd23f',960,180,120],['#3ec7ff',110,950,110],['#7ee081',980,940,80]];
+  dots.forEach(function(d){ ctx.globalAlpha = .35; ctx.fillStyle = d[0]; ctx.beginPath(); ctx.arc(d[1], d[2], d[3], 0, Math.PI*2); ctx.fill(); });
+  ctx.globalAlpha = 1;
+  // stripes
+  ctx.save();
+  ctx.globalAlpha = .07; ctx.strokeStyle = '#fff'; ctx.lineWidth = 14;
+  for(var i=-H;i<W;i+=48){ ctx.beginPath(); ctx.moveTo(i,0); ctx.lineTo(i+H,H); ctx.stroke(); }
+  ctx.restore();
+
+  // header
+  ctx.fillStyle = '#fff';
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.font = '800 30px ' + FONT;
+  ctx.fillText('PASSPORT ・ 旅券', 90, 120);
+  ctx.font = '900 92px ' + FONT;
+  ctx.fillText('POP HOPPER', 86, 210);
+  ctx.textAlign = 'right';
+  ctx.font = '800 26px ' + FONT;
+  ctx.fillText('POP PASSPORT', W - 90, 120);
+
+  // inner page
+  var px = 80, py = 260, pw = W - 160, ph = 560;
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,.25)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10;
+  roundRect(ctx, px, py, pw, ph, 36);
+  ctx.fillStyle = '#fffaf0'; ctx.fill();
+  ctx.restore();
+  // accent stripe
+  roundRect(ctx, px, py, 24, ph, 12);
+  ctx.fillStyle = acc; ctx.fill();
+
+  function label(t, x, y){ ctx.textAlign = 'left'; ctx.fillStyle = '#7a7290'; ctx.font = '800 24px ' + FONT; ctx.fillText(t, x, y); }
+
+  var lx = px + 64;
+  label('NICKNAME / ニックネーム', lx, py + 70);
+  ctx.fillStyle = '#2a2340';
+  var nick = state.nickname || '—';
+  fitText(ctx, nick, (px + pw - 150 - 105 - 24) - lx, 80, '900');
+  ctx.fillText(nick, lx, py + 160);
+
+  label('OSHI / 推し', lx, py + 230);
+  ctx.fillStyle = o.color;
+  ctx.beginPath(); ctx.arc(lx + 22, py + 287, 22, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.stroke();
+  ctx.fillStyle = '#2a2340';
+  ctx.font = '900 56px ' + FONT;
+  ctx.fillText(state.oshi ? o.name : '—', lx + 60, py + 307);
+
+  // stats
+  var sx2 = lx + 470;
+  label('STAMPS', lx, py + 380);
+  label('CHEKI', sx2, py + 380);
+  ctx.fillStyle = acc;
+  ctx.font = '900 84px ' + FONT;
+  ctx.fillText(stampCount() + ' / ' + EVENTS.length, lx, py + 470);
+  var ct = String(chekiTotal());
+  ctx.fillText(ct, sx2, py + 470);
+  var cw = ctx.measureText(ct).width;
+  ctx.fillStyle = '#2a2340'; ctx.font = '900 40px ' + FONT;
+  ctx.fillText('枚', sx2 + cw + 10, py + 470);
+
+  ctx.font = '700 24px ui-monospace,Consolas,Menlo,monospace';
+  ctx.fillStyle = '#7a7290';
+  ctx.fillText('No. ' + (state.passportNo || 'PH-2026-______'), lx, py + 528);
+
+  // visa stamp
+  var stx = px + pw - 150, sty = py + 150, sr = 105;
+  var stc = stampColor();
+  ctx.save();
+  ctx.translate(stx, sty); ctx.rotate(-0.25);
+  ctx.globalAlpha = .9;
+  ctx.strokeStyle = stc; ctx.fillStyle = stc;
+  ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(0, 0, sr, 0, Math.PI*2); ctx.stroke();
+  ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, sr - 14, 0, Math.PI*2); ctx.stroke();
+  ctx.textAlign = 'center';
+  ctx.font = '900 22px ' + FONT; ctx.fillText('POP HOPPER', 0, -40);
+  ctx.font = '900 44px ' + FONT; ctx.fillText(stampCount() + '/' + EVENTS.length, 0, 14);
+  ctx.font = '900 20px ' + FONT; ctx.fillText('VISA STAMPS', 0, 52);
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(-70, -26); ctx.lineTo(70, -26); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-70, 28); ctx.lineTo(70, 28); ctx.stroke();
+  ctx.restore();
+
+  // event slots
+  var slotY = sty + sr + 62, slotR = 26;
+  for(var k=0;k<EVENTS.length;k++){
+    var cx = stx - 93 + k * 62;
+    var on = !!state.stamps[EVENTS[k].id];
+    ctx.beginPath(); ctx.arc(cx, slotY - 22, slotR, 0, Math.PI*2);
+    if(on){ ctx.fillStyle = stc; ctx.fill(); }
+    else { ctx.strokeStyle = '#d9d0bf'; ctx.lineWidth = 3; ctx.setLineDash([6,5]); ctx.stroke(); ctx.setLineDash([]); }
+    ctx.fillStyle = on ? '#fff' : '#b8ae9a';
+    ctx.textAlign = 'center'; ctx.font = '900 16px ' + FONT;
+    ctx.fillText(evMD(EVENTS[k]), cx, slotY - 16);
+  }
+
+  // release banner
+  var by = 860, bh = 140;
+  roundRect(ctx, 80, by, W - 160, bh, 32);
+  var bg = ctx.createLinearGradient(80, 0, W - 80, 0);
+  bg.addColorStop(0, '#ff6fae'); bg.addColorStop(1, '#ffd23f');
+  ctx.fillStyle = bg; ctx.fill();
+  ctx.fillStyle = '#2a2340'; ctx.textAlign = 'center';
+  ctx.font = '800 28px ' + FONT;
+  ctx.fillText('1st SINGLE', W/2, by + 48);
+  fitText(ctx, '『恋のパスポート』12.15発売', W - 220, 58, '900');
+  ctx.fillText('『恋のパスポート』12.15発売', W/2, by + 112);
+
+  // footer
+  ctx.fillStyle = 'rgba(255,255,255,.8)';
+  ctx.font = '700 22px ' + FONT;
+  ctx.fillText('#POPHOPPER  #恋のパスポート', W/2, 1050);
+}
+
+function shareText(){
+  var o = oshiInfo();
+  var lines = [];
+  lines.push((state.nickname || 'わたし') + 'のPOP PASSPORT');
+  lines.push('推し：' + (state.oshi ? o.name : '—'));
+  lines.push('スタンプ ' + stampCount() + '/' + EVENTS.length + '・チェキ ' + chekiTotal() + '枚');
+  lines.push('1stシングル『恋のパスポート』12.15発売');
+  lines.push('#POPHOPPER #恋のパスポート');
+  return lines.join('\n');
+}
+
+function renderShare(){
+  drawShareCard();
+  $('xShareLink').href = 'https://x.com/intent/post?text=' + encodeURIComponent(shareText());
+  if($('previewWrap').style.display !== 'none') updatePreview();
+}
+function updatePreview(){
+  try{ $('previewImg').src = $('shareCanvas').toDataURL('image/png'); }
+  catch(e){ toast('画像を作成できませんでした'); }
+}
+
+$('downloadBtn').addEventListener('click', function(){
+  drawShareCard();
+  var cv = $('shareCanvas');
+  var fname = 'poppassport_' + (state.passportNo || 'card') + '.png';
+  function trigger(url, revoke){
+    var a = document.createElement('a');
+    a.href = url; a.download = fname; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    if(revoke) setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    toast('画像を保存しました');
+  }
+  if(cv.toBlob){
+    cv.toBlob(function(blob){
+      if(blob) trigger(URL.createObjectURL(blob), true);
+      else trigger(cv.toDataURL('image/png'), false);
+    }, 'image/png');
+  }else{
+    trigger(cv.toDataURL('image/png'), false);
+  }
+});
+
+$('previewBtn').addEventListener('click', function(){
+  var wrap = $('previewWrap');
+  if(wrap.style.display === 'none'){
+    drawShareCard(); updatePreview();
+    wrap.style.display = 'block';
+    this.textContent = '画像を閉じる';
+  }else{
+    wrap.style.display = 'none';
+    this.textContent = '画像を表示';
+  }
+});
+
+/* ---------- tabs ---------- */
+var currentTab = 'home';
+function showTab(tab){
+  currentTab = tab;
+  var pages = document.querySelectorAll('section.page');
+  for(var i=0;i<pages.length;i++) pages[i].classList.toggle('active', pages[i].getAttribute('data-page') === tab);
+  var btns = document.querySelectorAll('#tabs button');
+  for(var j=0;j<btns.length;j++) btns[j].classList.toggle('active', btns[j].getAttribute('data-tab') === tab);
+  renderTab(tab);
+  window.scrollTo(0, 0);
+}
+function renderTab(tab){
+  if(tab === 'home') renderHome();
+  else if(tab === 'stamps') renderStamps();
+  else if(tab === 'cheki') renderCheki();
+  else if(tab === 'members') renderMembers();
+  else if(tab === 'share') renderShare();
+}
+$('tabs').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-tab]');
+  if(b) showTab(b.getAttribute('data-tab'));
+});
+
+/* ---------- issue form ---------- */
+var pendingOshi = '';
+function buildOshiControls(){
+  var sel = $('oshiSelect');
+  var opts = '<option value="">選択してください</option>';
+  MEMBERS.forEach(function(m){ opts += '<option value="' + m.id + '">' + m.name + '（' + m.colorName + '）</option>'; });
+  opts += '<option value="box">箱推し（全員）</option>';
+  sel.innerHTML = opts;
+  var chips = '';
+  MEMBERS.forEach(function(m){ chips += '<button type="button" data-oshi="' + m.id + '" style="--c:' + m.color + '">' + m.name + '</button>'; });
+  chips += '<button type="button" data-oshi="box" style="--c:' + PASSPORT_BLUE + '">箱推し</button>';
+  $('oshiPreview').innerHTML = chips;
+}
+function setPendingOshi(id){
+  pendingOshi = id;
+  $('oshiSelect').value = id;
+  var bs = $('oshiPreview').querySelectorAll('button');
+  for(var i=0;i<bs.length;i++) bs[i].classList.toggle('sel', bs[i].getAttribute('data-oshi') === id);
+  var c = id === 'box' ? PASSPORT_BLUE : (findMember(id) ? findMember(id).color : accentColor());
+  $('issueSubmit').style.background = c;
+}
+$('oshiSelect').addEventListener('change', function(){ setPendingOshi(this.value); });
+$('oshiPreview').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-oshi]');
+  if(b) setPendingOshi(b.getAttribute('data-oshi'));
+});
+
+function openIssue(isEdit){
+  $('issueTitle').textContent = isEdit ? 'パスポート編集' : 'パスポート発行';
+  $('issueLead').innerHTML = isEdit ? 'ニックネームと推しを変更できます。<br>パスポート番号・スタンプ・チェキはそのまま残ります。'
+                                    : 'POP HOPPERの世界へ旅立つための<br>あなただけのファンパスポートを発行します。';
+  $('issueSubmit').textContent = isEdit ? '保存する' : '発行する';
+  $('issueCancel').style.display = isEdit ? 'block' : 'none';
+  $('resetBtn').style.display = isEdit ? 'block' : 'none';
+  $('exportArea').style.display = state.passportNo ? 'block' : 'none';
+  $('exportWrap').style.display = 'none';
+  $('exportCode').value = '';
+  $('importCode').value = '';
+  $('importErr').textContent = '';
+  $('transferBox').open = false;
+  $('nickInput').value = state.nickname;
+  $('issueErr').textContent = '';
+  setPendingOshi(state.oshi || '');
+  $('issueOverlay').classList.add('show');
+  if(!isEdit) setTimeout(function(){ $('nickInput').focus(); }, 300);
+}
+function closeIssue(){ $('issueOverlay').classList.remove('show'); }
+
+$('issueCancel').addEventListener('click', closeIssue);
+$('issueOverlay').addEventListener('click', function(e){
+  if(e.target === this && state.passportNo) closeIssue();
+});
+$('issueForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var nick = $('nickInput').value.replace(/\s+/g, ' ').trim();
+  if(!nick){ $('issueErr').textContent = 'ニックネームを入力してください'; return; }
+  if(nick.length > 20){ $('issueErr').textContent = 'ニックネームは20文字以内で入力してください'; return; }
+  if(!pendingOshi){ $('issueErr').textContent = '推しを選んでください'; return; }
+  var isNew = !state.passportNo;
+  state.nickname = nick;
+  state.oshi = pendingOshi;
+  if(isNew){
+    state.passportNo = genPassportNo();
+    state.issuedAt = new Date().toISOString();
+  }
+  saveState();
+  applyTheme();
+  closeIssue();
+  renderTab(currentTab);
+  toast(isNew ? 'パスポートを発行しました！ No.' + state.passportNo : '保存しました');
+});
+$('resetBtn').addEventListener('click', function(){
+  if(!window.confirm('ニックネーム・推し・パスポート番号・スタンプ・チェキの記録をすべて消去します。よろしいですか？')) return;
+  try{ localStorage.removeItem(STORAGE_KEY); }catch(err){}
+  state = defaultState();
+  applyTheme();
+  closeIssue();
+  showTab('home');
+  openIssue(false);
+});
+
+/* ---------- transfer code (引き継ぎコード) ---------- */
+var CODE_PREFIX = 'POPPASS1:';
+function utf8ToB64(str){
+  var bytes = new TextEncoder().encode(str), bin = '';
+  for(var i=0;i<bytes.length;i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+function b64ToUtf8(b64){
+  var bin = atob(b64), bytes = new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder('utf-8', { fatal:true }).decode(bytes);
+}
+function makeTransferCode(){
+  return CODE_PREFIX + utf8ToB64(JSON.stringify({
+    nickname: state.nickname, oshi: state.oshi, passportNo: state.passportNo,
+    issuedAt: state.issuedAt, stamps: state.stamps, cheki: state.cheki
+  }));
+}
+/* returns a sanitized state, or null if the code is not a valid POP PASSPORT code */
+function parseTransferCode(text){
+  var t = String(text || '').replace(/\s+/g, '');
+  if(t.indexOf(CODE_PREFIX) !== 0) return null;
+  var body = t.slice(CODE_PREFIX.length);
+  if(!body || !/^[A-Za-z0-9+\/]+={0,2}$/.test(body)) return null;
+  var d;
+  try{ d = JSON.parse(b64ToUtf8(body)); }catch(e){ return null; }
+  if(!d || typeof d !== 'object' || Array.isArray(d)) return null;
+  if(typeof d.nickname !== 'string' || !d.nickname.trim() || d.nickname.length > 20) return null;
+  if(typeof d.oshi !== 'string' || !(d.oshi === 'box' || findMember(d.oshi))) return null;
+  if(typeof d.passportNo !== 'string' || !/^PH-2026-[A-Z0-9]{6}$/.test(d.passportNo)) return null;
+  if(d.stamps != null && typeof d.stamps !== 'object') return null;
+  if(d.cheki != null && typeof d.cheki !== 'object') return null;
+  return sanitizeState(d);
+}
+$('exportBtn').addEventListener('click', function(){
+  if(!state.passportNo) return;
+  $('exportCode').value = makeTransferCode();
+  $('exportWrap').style.display = 'block';
+  $('exportCode').focus();
+  $('exportCode').select();
+});
+$('copyCodeBtn').addEventListener('click', function(){
+  var ta = $('exportCode'), code = ta.value;
+  if(!code) return;
+  function fallback(){
+    ta.focus(); ta.select();
+    try{ ta.setSelectionRange(0, code.length); }catch(e){}
+    var ok = false;
+    try{ ok = document.execCommand('copy'); }catch(e){}
+    toast(ok ? 'コードをコピーしました' : 'コードを長押ししてコピーしてください');
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(code).then(function(){ toast('コードをコピーしました'); }, fallback);
+  }else fallback();
+});
+$('importBtn').addEventListener('click', function(){
+  var err = $('importErr');
+  err.textContent = '';
+  var restored = parseTransferCode($('importCode').value);
+  if(!restored){
+    err.textContent = 'コードが正しくありません。POPPASS1: から最後まで、すべてコピーして貼り付けてください。';
+    return;
+  }
+  var n = 0, t = 0;
+  EVENTS.forEach(function(ev){ if(restored.stamps[ev.id]) n++; });
+  MEMBERS.forEach(function(m){ t += restored.cheki[m.id] || 0; });
+  var NL = String.fromCharCode(10);
+  var msg = 'この端末の記録を、コードの内容で上書きします。' + NL + NL +
+            'ニックネーム：' + restored.nickname + NL +
+            'パスポート番号：' + restored.passportNo + NL +
+            'スタンプ：' + n + ' / ' + EVENTS.length + '　チェキ：' + t + '枚' + NL + NL +
+            'よろしいですか？';
+  if(!window.confirm(msg)) return;
+  state = restored;
+  saveState();
+  applyTheme();
+  closeIssue();
+  showTab('home');
+  toast('記録を復元しました');
+});
+
+/* ---------- add-to-home-screen hint ---------- */
+var A2HS_KEY = 'poppassport_a2hs_hidden';
+function isStandalone(){
+  return window.navigator.standalone === true ||
+         (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+}
+function renderA2hsHint(){
+  var hidden = false;
+  try{ hidden = localStorage.getItem(A2HS_KEY) === '1'; }catch(e){}
+  $('a2hsHint').style.display = (hidden || isStandalone()) ? 'none' : 'block';
+}
+function dismissA2hs(){
+  try{ localStorage.setItem(A2HS_KEY, '1'); }catch(e){}
+  $('a2hsHint').style.display = 'none';
+}
+$('a2hsClose').addEventListener('click', dismissA2hs);
+$('a2hsHide').addEventListener('click', dismissA2hs);
+
+/* iOS ignores SVG touch icons: rasterize the inline SVG icon to a PNG data URI */
+function rasterizeTouchIcon(){
+  try{
+    var link = $('touchIcon'), img = new Image();
+    img.onload = function(){
+      try{
+        var c = document.createElement('canvas'); c.width = c.height = 180;
+        c.getContext('2d').drawImage(img, 0, 0, 180, 180);
+        link.setAttribute('href', c.toDataURL('image/png'));
+      }catch(e){}
+    };
+    img.src = link.getAttribute('href');
+  }catch(e){}
+}
+
+/* ---------- init ---------- */
+buildOshiControls();
+applyTheme();
+renderHome();
+renderA2hsHint();
+rasterizeTouchIcon();
+if(!state.passportNo) openIssue(false);
+var lastDay = jstToday();
+setInterval(function(){
+  var d = jstToday();
+  if(d !== lastDay){ lastDay = d; renderTab(currentTab); }   // midnight JST: unlock stamps, update countdowns
+  else if(currentTab === 'home') renderCountdowns();
+}, 30000);
+document.addEventListener('visibilitychange', function(){
+  if(!document.hidden) renderTab(currentTab);
+});
+
+})();
+</script>
+</body>
+</html>
